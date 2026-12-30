@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>華語語法點教學投影片提示詞 GUI</title>
+  <style>
+    :root {
+      --bg: #f6f7f9;
+      --card: #ffffff;
+      --text: #1f2937;
+      --muted: #6b7280;
+      --primary: #1d4ed8;
+      --primary-soft: #eff6ff;
+      --border: #e5e7eb;
+      --ok: #047857;
+      --warn: #b45309;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: "Noto Sans TC", "PingFang TC", system-ui, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+    }
+    header {
+      background: var(--card);
+      border-bottom: 1px solid var(--border);
+      padding: 18px 28px;
+    }
+    header h1 { margin: 0 0 4px; font-size: 1.35rem; }
+    header p { margin: 0; color: var(--muted); font-size: 0.92rem; }
+    main {
+      max-width: 1200px;
+      margin: 24px auto;
+      padding: 0 20px 48px;
+      display: grid;
+      grid-template-columns: 1.05fr 0.95fr;
+      gap: 20px;
+    }
+    @media (max-width: 920px) {
+      main { grid-template-columns: 1fr; }
+    }
+    .panel {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 20px;
+      margin-bottom: 18px;
+    }
+    .panel h2 {
+      margin: 0 0 14px;
+      font-size: 1.05rem;
+      border-left: 4px solid var(--primary);
+      padding-left: 10px;
+    }
+    label { display: block; font-size: 0.9rem; font-weight: 600; margin-top: 10px; }
+    input[type="text"], select, textarea {
+      width: 100%;
+      margin-top: 5px;
+      padding: 9px 11px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      font-size: 0.92rem;
+      font-family: inherit;
+    }
+    textarea.prompt-out {
+      min-height: 330px;
+      background: #0f172a;
+      color: #e2e8f0;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 0.85rem;
+    }
+    .checks { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 8px; }
+    .check-item {
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 8px 10px;
+      font-size: 0.88rem;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .btn-row { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+    button {
+      border: 1px solid var(--border);
+      background: var(--card);
+      color: var(--text);
+      padding: 8px 14px;
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 0.9rem;
+      font-weight: 600;
+    }
+    button.primary { background: var(--primary); color: #fff; border-color: var(--primary); }
+    .status { font-size: 0.85rem; color: var(--ok); margin-left: 6px; }
+    table { width: 100%; border-collapse: collapse; font-size: 0.86rem; margin-top: 10px; }
+    th, td { border: 1px solid var(--border); padding: 7px 8px; text-align: left; vertical-align: top; }
+    th { background: var(--primary-soft); }
+    .badge { display: inline-block; padding: 2px 7px; border-radius: 999px; font-size: 0.78rem; background: #fef3c7; color: var(--warn); }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>華語語法點教學投影片提示詞 GUI</h1>
+    <p>先確認取捨與限制 → 產生結構式提示詞 → 試用修正（工作順序：討論 → 判斷 → 統整 → 提示詞 → 試用 → GUI）</p>
+  </header>
+
+  <main>
+    <div>
+      <section class="panel">
+        <h2>1. 語法點與教學條件</h2>
+        <label>目標語法點
+          <input id="grammar" type="text" value="打算＋V/VP（與「計畫」語境對比）" />
+        </label>
+        <label>學習者程度與對象
+          <input id="audience" type="text" value="初級華語學習者（約 A2 前後，成人／大學生）" />
+        </label>
+        <label>教材與生活情境
+          <input id="context" type="text" value="安排週末與旅遊行程（承接《當代中文課程》初級會話語境）" />
+        </label>
+        <label>呈現／引導策略
+          <select id="strategy">
+            <option value="情境對話引導（先看語境再抽句型）">情境對話引導（先看語境再抽句型）</option>
+            <option value="歸納法（先給 3 組短例，讓學生推導規則）">歸納法（先給 3 組短例，讓學生推導規則）</option>
+            <option value="對比表切入（聚焦主觀意願 vs. 具體安排）">對比表切入（聚焦主觀意願 vs. 具體安排）</option>
+          </select>
+        </label>
+      </section>
+
+      <section class="panel">
+        <h2>2. 四階段保留與排除設定</h2>
+        <div class="checks">
+          <label class="check-item"><input type="checkbox" class="stage" value="呈現／引導" checked /> 呈現／引導</label>
+          <label class="check-item"><input type="checkbox" class="stage" value="操練" checked /> 操練（替換／正反問句）</label>
+          <label class="check-item"><input type="checkbox" class="stage" value="應用" checked /> 應用（雙人資訊差）</label>
+          <label class="check-item"><input type="checkbox" class="stage" value="延伸" checked /> 延伸（與「計畫」辨析）</label>
+        </div>
+        <label>明確排除／本次不納入
+          <input id="exclude" type="text" value="過深文法術語、長篇逐字稿、文化背景長文" />
+        </label>
+        <label>尚未確認（保留為待確認問題）
+          <input id="pending" type="text" value="否定式「不打算」與「沒打算」是否拆成獨立投影片" />
+        </label>
+        <div class="btn-row">
+          <button class="primary" id="btnGen">更新結構式提示詞</button>
+          <button id="btnCopy">複製提示詞</button>
+          <button id="btnDownload">下載 .md</button>
+          <span class="status" id="status"></span>
+        </div>
+      </section>
+    </div>
+
+    <div>
+      <section class="panel">
+        <h2>3. 輸出的結構式提示詞</h2>
+        <textarea id="output" class="prompt-out" readonly></textarea>
+      </section>
+
+      <section class="panel">
+        <h2>4. 逐次追問與成效標註（作業繳交輔助）</h2>
+        <label>本輪追問內容
+          <input id="qText" type="text" placeholder="例如：請比較歸納法與情境對話法在投影片呈現上的優缺點" />
+        </label>
+        <label>改善說明（註明為何得到更好結果）
+          <input id="qNote" type="text" placeholder="例如：限定字數與排除術語後，例句不再超綱" />
+        </label>
+        <div class="btn-row">
+          <button id="btnAddLog">加入追問紀錄</button>
+        </div>
+        <table>
+          <thead>
+            <tr><th>輪次</th><th>追問 Prompt</th><th>成效標註</th></tr>
+          </thead>
+          <tbody id="logBody">
+            <tr>
+              <td>1</td>
+              <td>先以「打算」草擬四階段教學安排，不要直接給 GUI。</td>
+              <td><span class="badge">關鍵</span> 避免一開始就產出空泛介面</td>
+            </tr>
+          </tbody>
+        </table>
+      </section>
+    </div>
+  </main>
+
+  <script>
+    const $ = (id) => document.getElementById(id);
+    let round = 1;
+
+    function buildPrompt() {
+      const stages = [...document.querySelectorAll(".stage:checked")].map((el) => el.value);
+      const text = [
+        "# Role",
+        "你是一位對外華語（TCSL）教學設計師，請依據已確認的課堂條件產出語法點教學投影片大綱與逐頁內容。",
+        "",
+        "# Confirmed Conditions",
+        `- 目標語法點：${$("grammar").value.trim()}`,
+        `- 教學對象：${$("audience").value.trim()}`,
+        `- 教材與情境：${$("context").value.trim()}`,
+        `- 引導策略：${$("strategy").value}`,
+        `- 保留流程：${stages.length ? stages.join(" → ") : "依教師指定"}`,
+        "",
+        "# Constraints & Exclusions",
+        `- 明確排除：${$("exclude").value.trim() || "無"}`,
+        "- 例句維持短句與低認知負荷，避免用生詞解釋生詞。",
+        `- 待確認事項（勿擅自擴寫成定案）：${$("pending").value.trim() || "無"}`,
+        "",
+        "# Output Format",
+        "請依保留階段逐頁列出：投影片標題、核心目標、教學活動／例句、教師提示語。"
+      ].join("\n");
+      $("output").value = text;
+    }
+
+    $("btnGen").addEventListener("click", buildPrompt);
+    ["grammar", "audience", "context", "strategy", "exclude", "pending"].forEach((id) => {
+      $(id).addEventListener("input", buildPrompt);
+      $(id).addEventListener("change", buildPrompt);
+    });
+    document.querySelectorAll(".stage").forEach((el) => el.addEventListener("change", buildPrompt));
+
+    $("btnCopy").addEventListener("click", async () => {
+      await navigator.clipboard.writeText($("output").value);
+      $("status").textContent = "已複製";
+      setTimeout(() => ($("status").textContent = ""), 1800);
+    });
+
+    $("btnDownload").addEventListener("click", () => {
+      const blob = new Blob([$("output").value], { type: "text/markdown;charset=utf-8" });
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(blob);
+      a.download = "grammar-slide-prompt.md";
+      a.click();
+      URL.revokeObjectURL(a.href);
+    });
+
+    $("btnAddLog").addEventListener("click", () => {
+      const q = $("qText").value.trim();
+      if (!q) return;
+      round += 1;
+      const note = $("qNote").value.trim() || "已記錄";
+      const tr = document.createElement("tr");
+      tr.innerHTML = `<td>${round}</td><td>${escapeHtml(q)}</td><td>${escapeHtml(note)}</td>`;
+      $("logBody").appendChild(tr);
+      $("qText").value = "";
+      $("qNote").value = "";
+    });
+
+    function escapeHtml(s) {
+      return s.replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+    }
+
+    buildPrompt();
+  </script>
+</body>
+</html>
